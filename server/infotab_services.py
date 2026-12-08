@@ -22,17 +22,23 @@ ALLOWED_LAN = ipaddress.ip_network("192.168.1.0/24")
 SERVICE_SPECS = (
     ("bridge", "system", "ai-bridge.service"),
     ("gateway", "system", "ai-gateway.service"),
-    ("ollama", "system", "ollama.service"),
-    ("ollama_rtx", "system", "ollama-rtx-small.service"),
     ("postgres", "system", "postgresql@18-main.service"),
     ("qdrant", "docker", "ai-qdrant"),
-    ("comfyui", "system", "comfyui.service"),
+    ("llama_radeon", "system", "ai-llama@radeon.service"),
+    ("llama_rtx", "system", "ai-llama@rtx.service"),
+    ("open_webui", "user", "open-webui.service"),
     ("radio", "system", "ai-platform-radio.service"),
     ("ups_guardian", "system", "ai-ups-protect.service"),
     ("ups_rm", "system", "ai-ups-rm-coordinator.service"),
     ("hermes", "user", "hermes-gateway.service"),
     ("magazyn_web", "user", "magazyn-webgui.service"),
     ("magazyn_bot", "user", "magazyn-telegram.service"),
+    # Historical keys last: v0.9.10 searches for the first substring
+    # "llama_rtx=", which also occurs inside "ollama_rtx=".
+    # Preserve truthful legacy values and compatibility with flashed devices.
+    ("ollama", "system", "ollama.service"),
+    ("ollama_rtx", "system", "ollama-rtx-small.service"),
+    ("comfyui", "system", "comfyui.service"),
 )
 
 
