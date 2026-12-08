@@ -242,11 +242,11 @@ struct ServiceRow {
 ServiceRow aiServices[] = {
     {"bridge",       "AI Bridge",          ServiceState::Unknown, ServiceState::Unknown},
     {"gateway",      "Gateway / RM",       ServiceState::Unknown, ServiceState::Unknown},
-    {"ollama",       "Ollama",             ServiceState::Unknown, ServiceState::Unknown},
-    {"ollama_rtx",   "Ollama RTX",         ServiceState::Unknown, ServiceState::Unknown},
+    {"llama_radeon", "llama.cpp Radeon",  ServiceState::Unknown, ServiceState::Unknown},
+    {"llama_rtx",    "llama.cpp RTX",     ServiceState::Unknown, ServiceState::Unknown},
     {"postgres",     "PostgreSQL",         ServiceState::Unknown, ServiceState::Unknown},
     {"qdrant",       "Qdrant",             ServiceState::Unknown, ServiceState::Unknown},
-    {"comfyui",      "ComfyUI",            ServiceState::Unknown, ServiceState::Unknown},
+    {"open_webui",   "Open WebUI",        ServiceState::Unknown, ServiceState::Unknown},
     {"radio",        "RADIO",              ServiceState::Unknown, ServiceState::Unknown},
     {"ups_guardian", "UPS Guardian",       ServiceState::Unknown, ServiceState::Unknown},
     {"ups_rm",       "UPS / RM",           ServiceState::Unknown, ServiceState::Unknown},
@@ -798,7 +798,7 @@ void drawServiceValues() {
     valueAt(675, 136, 535, 47,
             otaArmed ? "OTA AKTYWNE" : "OTA WYLACZONE",
             otaArmed ? UI_GOOD : UI_WHITE, 2);
-    valueAt(57, 427, 540, 44, "InfoTAB v0.9.9", UI_WHITE, 3);
+    valueAt(57, 427, 540, 44, "InfoTAB v0.9.10", UI_WHITE, 3);
     valueAt(57, 475, 540, 31,
             String("Czas pracy: ") + String(millis() / 60000) + " min", UI_MUTED, 2);
 }
@@ -1153,7 +1153,7 @@ void drawOtaDiag() {
     const esp_partition_t* next = esp_ota_get_next_update_partition(nullptr);
     const esp_partition_t* boot = esp_ota_get_boot_partition();
     const uint32_t sketchBytes = ESP.getSketchSize();
-    writeText(45, 116, "Firmware InfoTAB: v0.9.2", TFT_CYAN, 2);
+    writeText(45, 116, "Firmware InfoTAB: v0.9.10", TFT_CYAN, 2);
     writeText(45, 160, "Obraz programu: " + String(sketchBytes) + " B", TFT_WHITE, 2);
     if (running) {
         writeText(45, 218, "Aktywna: " + String(running->label), TFT_GREEN, 2);
@@ -1588,7 +1588,7 @@ void setup() {
         M5.Display.setRotation(0);
     displayWidth = M5.Display.width();
     displayHeight = M5.Display.height();
-    logEvent("v0.9.9: animated saver ON/OFF with moving InfoTAB logo");
+    logEvent("v0.9.10: native llama.cpp services and Open WebUI");
     readSaved();
     loadSaverEnabled();
     infoMessage = "Wybierz siec na ekranie.";

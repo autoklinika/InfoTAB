@@ -98,7 +98,7 @@ class AnimatedSaverTests(unittest.TestCase):
             self.assertNotIn(forbidden, body)
 
     def test_five_modules_and_settings_still_present(self):
-        self.assertIn("InfoTAB v0.9.9", SRC)
+        self.assertIn("InfoTAB v0.9.10", SRC)
         self.assertIn('"AI PLATFORM", "ZASOBY", "NAS", "UPS", "USTAWIENIA"', SRC)
         self.assertIn("case Page::OtaUpload: handleOtaUpload(x, y); break;", SRC)
 
