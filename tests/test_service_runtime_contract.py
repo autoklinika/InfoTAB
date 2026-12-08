@@ -43,10 +43,31 @@ class NativeServiceContractTests(unittest.TestCase):
         for key in ("ollama", "ollama_rtx", "comfyui"):
             self.assertEqual(payload[key], "stopped")
 
+    def test_flashed_v0910_first_substring_compatibility(self):
+        src = (ROOT / "src/main.cpp").read_text()
+        body = re.search(r"ServiceRow aiServices\[\] = \{(.*?)\n\};", src, re.S).group(1)
+        keys = re.findall(r'\{"([^"]+)",', body)
+        with patch.object(gateway, "probe", return_value="running"):
+            payload = gateway.snapshot().decode("ascii")
+        for key in keys:
+            i = payload.find(key + "=")
+            self.assertGreaterEqual(i, 0, key)
+            self.assertTrue(i == 0 or payload[i-1] == "\n", key)
+        self.assertLess(payload.index("llama_rtx="), payload.index("ollama_rtx="))
+
+    def test_exact_line_matching_handles_suffix_and_order(self):
+        src = (ROOT / "src/main.cpp").read_text()
+        self.assertIn('String body = "\\n";', src)
+        self.assertIn('const String target = String("\\n") + aiServices[i].id + "=";', src)
+        payload = "\nollama_rtx=stopped\nllama_rtx=running\n"
+        target = "\nllama_rtx="
+        i = payload.index(target)
+        self.assertEqual(payload[i+len(target):].splitlines()[0], "running")
+
     def test_version_consistency(self):
         src = (ROOT / "src/main.cpp").read_text()
-        self.assertIn('"InfoTAB v0.9.10"', src)
-        self.assertIn('"Firmware InfoTAB: v0.9.10"', src)
+        self.assertIn('"InfoTAB v0.9.11"', src)
+        self.assertIn('"Firmware InfoTAB: v0.9.11"', src)
 
 
 if __name__ == "__main__":

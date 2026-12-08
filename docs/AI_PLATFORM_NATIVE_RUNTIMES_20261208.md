@@ -22,3 +22,17 @@ Po odbiorze firmware można osobno usunąć historyczne klucze.
   bez migracji partycji, erase_flash, zapisu NVS lub zmian firewall.
   Użytkownik potwierdza IP i aktywuje dwuminutowe okno na ekranie.
 - OTA i odbiór fizyczny NOT RUN.
+
+## v0.9.11 — korekta dopasowania kluczy (2026-12-08)
+
+OTA v0.9.10: pierwszy transfer zatrzymany na callback TCP 3233,
+po dodaniu wąskiej reguły UFW ponowny transfer PASS (exit 0).
+Po uruchomieniu urządzenie pokazało nowe pozycje, ale wszystkie
+statusy BRAK DANYCH. Odpowiedź HTTP 200 prawidłowa, problem w
+parserze: llama_rtx= jest sufiksem ollama_rtx=.
+Backend zachowuje stare prawdziwe klucze, umieszczając je po nowych;
+niezależny odczyt zgodny z wgranym parserem v0.9.10: 13/13 running.
+Poprawka v0.9.11 dopasowuje pełne klucze od początku linii niezależnie
+od kolejności. Testy 34/34 PASS, build PASS, 1028288 B,
+slot 1310720 B, zapas 282432 B, identyczny układ partycji.
+Fizyczne OTA v0.9.11 oraz odbiór wyświetlacza NOT RUN.
